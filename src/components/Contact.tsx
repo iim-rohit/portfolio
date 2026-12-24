@@ -1,18 +1,9 @@
-import {
-  ArrowUpRight,
-  Mail,
-  MapPin,
-  Phone,
-  Send,
-} from 'lucide-react'
-import { GithubIcon, LinkedinIcon } from './SocialIcons'
-import { motion, useReducedMotion } from 'framer-motion'
+import { ArrowUpRight, Download, Mail, MapPin, Phone, Send } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
 import { portfolio } from '../data/portfolio'
-import { EASE } from '../lib/motion'
 import { Container } from './Container'
-import { Reveal } from './Reveal'
-import { SectionHeading } from './SectionHeading'
+import { FadeIn } from './FadeIn'
+import { GithubIcon, LinkedinIcon } from './SocialIcons'
 
 interface FormData {
   name: string
@@ -55,23 +46,6 @@ export function Contact() {
   })
   const [errors, setErrors] = useState<FormErrors>({})
   const [submitted, setSubmitted] = useState(false)
-  const reduceMotion = useReducedMotion()
-
-  const pressable = reduceMotion
-    ? {}
-    : {
-        whileHover: { y: -2, scale: 1.02 },
-        whileTap: { scale: 0.97 },
-        transition: { duration: 0.2, ease: EASE },
-      }
-
-  const socialGesture = reduceMotion
-    ? {}
-    : {
-        whileHover: { y: -2, scale: 1.05 },
-        whileTap: { scale: 0.96 },
-        transition: { duration: 0.22, ease: EASE },
-      }
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -90,6 +64,12 @@ export function Contact() {
       setErrors(validationErrors)
       return
     }
+
+    const mailto = `mailto:${person.email}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`,
+    )}`
+    window.location.href = mailto
+
     setSubmitted(true)
     setFormData({ name: '', email: '', subject: '', message: '' })
     setErrors({})
@@ -100,154 +80,148 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="relative overflow-hidden bg-dark py-24 sm:py-32"
+      className="relative overflow-hidden border-t border-[#F4F0D8]/12 bg-[#120D02] py-24 sm:py-32"
     >
-      {/* Decorative elements */}
+      {/* Subtle warm ambient glows */}
       <div
         aria-hidden="true"
-        className="absolute left-0 top-0 size-[400px] rounded-full bg-orange/5 blur-[100px]"
+        className="pointer-events-none absolute -left-24 top-10 size-[420px] rounded-full bg-[#C9B800]/10 blur-[120px]"
       />
       <div
         aria-hidden="true"
-        className="absolute right-0 bottom-0 size-[300px] rounded-full bg-orange/5 blur-[80px]"
+        className="pointer-events-none absolute -right-24 bottom-0 size-[380px] rounded-full bg-[#FC7A16]/10 blur-[110px]"
       />
 
-      <Container className="relative">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Get In Touch"
-            title={
-              <span className="text-white">
-                Have a Project in Mind?{' '}
-                <span className="text-orange">
-                  Let&apos;s Build Something Together.
-                </span>
-              </span>
-            }
-            titleId="contact-title"
-            center
-          />
-        </Reveal>
+      <Container className="relative z-10">
+        <FadeIn className="mx-auto max-w-4xl text-center">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#A1996C]">
+            Get In Touch
+          </p>
+          <h2
+            id="contact-title"
+            className="echo-heading font-display font-black uppercase leading-[0.95] tracking-[-0.03em]"
+            style={{ fontSize: 'clamp(2.2rem, 6.8vw, 5.25rem)' }}
+          >
+            Have a Project in Mind? Let&apos;s Build Something Together.
+          </h2>
+        </FadeIn>
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
-          {/* Contact info cards */}
-          <Reveal delay={0.05}>
+        <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-12">
+          {/* Left: Original Contact Info Cards, Socials & Resume */}
+          <FadeIn delay={0.08} y={24}>
             <div className="space-y-4">
               {/* Email */}
               <a
                 href={`mailto:${person.email}`}
-                className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm transition-all duration-300 hover:border-orange/40 hover:bg-white/10"
+                className="group flex items-center gap-4 rounded-[26px] border border-[#F4F0D8]/16 bg-gradient-to-r from-[#1D1606] to-[#140F03] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FAF6A5]/50"
               >
-                <span className="grid size-12 place-items-center rounded-xl bg-orange/15 text-orange">
+                <span className="grid size-12 shrink-0 place-items-center rounded-2xl border border-[#FAF6A5]/25 bg-[#FAF6A5]/10 text-[#FAF6A5]">
                   <Mail aria-hidden="true" className="size-5" />
                 </span>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-white/50">
+                <div className="min-w-0">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A1996C]">
                     Email
                   </p>
-                  <p className="mt-0.5 text-sm font-semibold text-white transition-colors group-hover:text-orange">
+                  <p className="mt-1 truncate text-sm font-semibold text-[#F4F0D8] transition-colors group-hover:text-[#FAF6A5] sm:text-base">
                     {person.email}
                   </p>
                 </div>
                 <ArrowUpRight
                   aria-hidden="true"
-                  className="ml-auto size-4 text-white/30 transition-all duration-200 group-hover:text-orange group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  className="ml-auto size-4 shrink-0 text-[#BDB698] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#FAF6A5]"
                 />
               </a>
 
               {/* Phone */}
               <a
                 href={`tel:${person.phoneHref}`}
-                className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm transition-all duration-300 hover:border-orange/40 hover:bg-white/10"
+                className="group flex items-center gap-4 rounded-[26px] border border-[#F4F0D8]/16 bg-gradient-to-r from-[#1D1606] to-[#140F03] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FAF6A5]/50"
               >
-                <span className="grid size-12 place-items-center rounded-xl bg-orange/15 text-orange">
+                <span className="grid size-12 shrink-0 place-items-center rounded-2xl border border-[#FAF6A5]/25 bg-[#FAF6A5]/10 text-[#FAF6A5]">
                   <Phone aria-hidden="true" className="size-5" />
                 </span>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-white/50">
+                <div className="min-w-0">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A1996C]">
                     Phone
                   </p>
-                  <p className="mt-0.5 text-sm font-semibold text-white transition-colors group-hover:text-orange">
+                  <p className="mt-1 text-sm font-semibold text-[#F4F0D8] transition-colors group-hover:text-[#FAF6A5] sm:text-base">
                     {person.phone}
                   </p>
                 </div>
                 <ArrowUpRight
                   aria-hidden="true"
-                  className="ml-auto size-4 text-white/30 transition-all duration-200 group-hover:text-orange group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  className="ml-auto size-4 shrink-0 text-[#BDB698] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#FAF6A5]"
                 />
               </a>
 
               {/* Location */}
-              <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm">
-                <span className="grid size-12 place-items-center rounded-xl bg-orange/15 text-orange">
+              <div className="flex items-center gap-4 rounded-[26px] border border-[#F4F0D8]/16 bg-gradient-to-r from-[#1D1606] to-[#140F03] p-5">
+                <span className="grid size-12 shrink-0 place-items-center rounded-2xl border border-[#FAF6A5]/25 bg-[#FAF6A5]/10 text-[#FAF6A5]">
                   <MapPin aria-hidden="true" className="size-5" />
                 </span>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-white/50">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A1996C]">
                     Location
                   </p>
-                  <p className="mt-0.5 text-sm font-semibold text-white">
+                  <p className="mt-1 text-sm font-semibold text-[#F4F0D8] sm:text-base">
                     {person.location}
                   </p>
                 </div>
               </div>
 
-              {/* Social links */}
-              <div className="flex gap-3 pt-2">
-                <motion.a
+              {/* Social Links + Resume Download */}
+              <div className="flex flex-wrap gap-3 pt-2">
+                <a
                   href={person.linkedin}
                   target="_blank"
                   rel="noreferrer noopener"
                   aria-label="LinkedIn profile"
-                  {...socialGesture}
-                  className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 backdrop-blur-sm transition-all duration-300 hover:border-orange/40 hover:bg-white/10"
+                  className="group inline-flex items-center gap-3 rounded-2xl border border-[#F4F0D8]/18 bg-[#1A1405] px-5 py-3.5 text-sm font-semibold text-[#F4F0D8] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FAF6A5]/60 hover:text-[#FAF6A5]"
                 >
-                  <LinkedinIcon
-                    aria-hidden="true"
-                    className="size-5 text-white/50 transition-colors group-hover:text-orange"
-                  />
-                  <span className="text-sm font-medium text-white/70 group-hover:text-white">
-                    LinkedIn
-                  </span>
-                </motion.a>
-                <motion.a
+                  <LinkedinIcon aria-hidden="true" className="size-4" />
+                  LinkedIn
+                </a>
+                <a
                   href={person.github}
                   target="_blank"
                   rel="noreferrer noopener"
                   aria-label="GitHub profile"
-                  {...socialGesture}
-                  className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 backdrop-blur-sm transition-all duration-300 hover:border-orange/40 hover:bg-white/10"
+                  className="group inline-flex items-center gap-3 rounded-2xl border border-[#F4F0D8]/18 bg-[#1A1405] px-5 py-3.5 text-sm font-semibold text-[#F4F0D8] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FAF6A5]/60 hover:text-[#FAF6A5]"
                 >
-                  <GithubIcon
-                    aria-hidden="true"
-                    className="size-5 text-white/50 transition-colors group-hover:text-orange"
-                  />
-                  <span className="text-sm font-medium text-white/70 group-hover:text-white">
-                    GitHub
-                  </span>
-                </motion.a>
+                  <GithubIcon aria-hidden="true" className="size-4" />
+                  GitHub
+                </a>
+                <a
+                  href={person.resumeUrl}
+                  download
+                  className="group inline-flex items-center gap-2.5 rounded-2xl border border-[#FAF6A5]/35 bg-[#FAF6A5]/10 px-5 py-3.5 text-sm font-semibold text-[#FAF6A5] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FAF6A5]/20"
+                >
+                  <Download aria-hidden="true" className="size-4" />
+                  Download Resume
+                </a>
               </div>
             </div>
-          </Reveal>
+          </FadeIn>
 
-          {/* Contact form */}
-          <Reveal delay={0.1}>
+          {/* Right: Working Validated Contact Form */}
+          <FadeIn delay={0.14} y={24}>
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm sm:p-8"
+              className="rounded-[32px] border border-[#F4F0D8]/18 bg-gradient-to-b from-[#1D1606] to-[#140F03] p-6 shadow-[0_28px_70px_rgba(0,0,0,0.6)] sm:p-9"
             >
-              <h3 className="text-lg font-bold text-white">Send a Message</h3>
-              <p className="mt-1 text-sm text-white/50">
+              <h3 className="font-display text-xl font-extrabold uppercase tracking-wide text-[#F4F0D8]">
+                Send a Message
+              </h3>
+              <p className="mt-1.5 text-sm text-[#BDB698]">
                 Fill out the form below and I&apos;ll get back to you.
               </p>
 
               <div className="mt-6 space-y-4">
-                {/* Name */}
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-xs font-semibold uppercase tracking-wider text-white/60"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A1996C]"
                   >
                     Name
                   </label>
@@ -258,18 +232,17 @@ export function Contact() {
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="Your name"
-                    className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-colors focus:border-orange"
+                    className="mt-2 w-full rounded-2xl border border-[#F4F0D8]/16 bg-[#120D02] px-4 py-3.5 text-sm text-[#F4F0D8] placeholder:text-[#BDB698]/50 outline-none transition-colors focus:border-[#FAF6A5]"
                   />
                   {errors.name && (
-                    <p className="mt-1 text-xs text-red-400">{errors.name}</p>
+                    <p className="mt-1.5 text-xs text-[#FC7A16]">{errors.name}</p>
                   )}
                 </div>
 
-                {/* Email */}
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-xs font-semibold uppercase tracking-wider text-white/60"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A1996C]"
                   >
                     Email
                   </label>
@@ -280,18 +253,17 @@ export function Contact() {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="your@email.com"
-                    className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-colors focus:border-orange"
+                    className="mt-2 w-full rounded-2xl border border-[#F4F0D8]/16 bg-[#120D02] px-4 py-3.5 text-sm text-[#F4F0D8] placeholder:text-[#BDB698]/50 outline-none transition-colors focus:border-[#FAF6A5]"
                   />
                   {errors.email && (
-                    <p className="mt-1 text-xs text-red-400">{errors.email}</p>
+                    <p className="mt-1.5 text-xs text-[#FC7A16]">{errors.email}</p>
                   )}
                 </div>
 
-                {/* Subject */}
                 <div>
                   <label
                     htmlFor="contact-subject"
-                    className="block text-xs font-semibold uppercase tracking-wider text-white/60"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A1996C]"
                   >
                     Subject
                   </label>
@@ -302,18 +274,19 @@ export function Contact() {
                     value={formData.subject}
                     onChange={handleChange}
                     placeholder="Project discussion"
-                    className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-colors focus:border-orange"
+                    className="mt-2 w-full rounded-2xl border border-[#F4F0D8]/16 bg-[#120D02] px-4 py-3.5 text-sm text-[#F4F0D8] placeholder:text-[#BDB698]/50 outline-none transition-colors focus:border-[#FAF6A5]"
                   />
                   {errors.subject && (
-                    <p className="mt-1 text-xs text-red-400">{errors.subject}</p>
+                    <p className="mt-1.5 text-xs text-[#FC7A16]">
+                      {errors.subject}
+                    </p>
                   )}
                 </div>
 
-                {/* Message */}
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block text-xs font-semibold uppercase tracking-wider text-white/60"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A1996C]"
                   >
                     Message
                   </label>
@@ -324,33 +297,32 @@ export function Contact() {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Tell me about your project…"
-                    className="mt-2 w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-colors focus:border-orange"
+                    className="mt-2 w-full resize-none rounded-2xl border border-[#F4F0D8]/16 bg-[#120D02] px-4 py-3.5 text-sm text-[#F4F0D8] placeholder:text-[#BDB698]/50 outline-none transition-colors focus:border-[#FAF6A5]"
                   />
                   {errors.message && (
-                    <p className="mt-1 text-xs text-red-400">
+                    <p className="mt-1.5 text-xs text-[#FC7A16]">
                       {errors.message}
                     </p>
                   )}
                 </div>
               </div>
 
-              {/* Submit */}
-              <motion.button
+              <button
                 type="submit"
-                {...pressable}
-                className="mt-6 inline-flex w-full items-center justify-center gap-3 rounded-full bg-orange px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-orange/20 transition-all duration-300 hover:bg-white hover:text-charcoal hover:shadow-white/20 sm:w-auto"
+                className="echo-cta mt-7 inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full px-9 py-4 font-display text-xs font-bold uppercase tracking-[0.16em] transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] sm:w-auto"
               >
                 Send Message
                 <Send aria-hidden="true" className="size-4" />
-              </motion.button>
+              </button>
 
               {submitted && (
-                <p className="mt-4 text-sm font-medium text-green-400">
-                  ✓ Message sent successfully! I&apos;ll get back to you soon.
+                <p className="mt-4 text-sm font-medium text-[#FAF6A5]">
+                  Your email app should open with the message. If it doesn&apos;t,
+                  you can email me directly.
                 </p>
               )}
             </form>
-          </Reveal>
+          </FadeIn>
         </div>
       </Container>
     </section>

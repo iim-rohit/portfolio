@@ -1,8 +1,7 @@
 import { Compass, Rocket } from 'lucide-react'
 import { portfolio } from '../data/portfolio'
 import { Container } from './Container'
-import { Reveal } from './Reveal'
-import { SectionHeading } from './SectionHeading'
+import { FadeIn } from './FadeIn'
 
 export function Journey() {
   const { journeyItems } = portfolio
@@ -11,91 +10,91 @@ export function Journey() {
     <section
       id="journey"
       aria-labelledby="journey-title"
-      className="relative bg-white py-24 sm:py-32"
+      className="relative overflow-hidden border-t border-[#F4F0D8]/10 bg-[#120D02] py-24 sm:py-32"
     >
-      <Container>
-        <Reveal>
-          <SectionHeading
-            eyebrow="Experience"
-            title={
-              <>
-                My Development{' '}
-                <span className="text-orange">Journey</span>
-              </>
-            }
-            description="A timeline of my learning path, practical projects and continuous growth as a developer."
-            titleId="journey-title"
-            center
-          />
-        </Reveal>
+      <Container className="relative z-10">
+        <FadeIn className="mx-auto max-w-3xl text-center">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#A1996C]">
+            Experience
+          </p>
+          <h2
+            id="journey-title"
+            className="echo-heading font-display font-black uppercase leading-[0.95] tracking-[-0.03em]"
+            style={{ fontSize: 'clamp(2.4rem, 7.5vw, 5.75rem)' }}
+          >
+            My Development Journey
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#BDB698] sm:text-base">
+            A timeline of my learning path, practical projects and continuous
+            growth as a developer.
+          </p>
+        </FadeIn>
 
-        <div className="mx-auto mt-14 max-w-3xl">
+        <div className="mx-auto mt-16 max-w-4xl">
           <div className="relative">
-            {/* Timeline line */}
+            {/* Animated connecting vertical timeline line */}
             <div
               aria-hidden="true"
               data-scroll-line
-              className="absolute left-[11px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-orange via-beige to-transparent"
+              className="absolute bottom-4 left-[23px] top-4 w-[2px] bg-gradient-to-b from-[#FAF6A5] via-[#C9B800]/60 to-transparent sm:left-[31px]"
             />
 
             <ol className="space-y-6">
-              {journeyItems.map((item, index) => (
-                <li key={index} className="relative pl-10">
-                  {/* Dot */}
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-0 top-1.5 grid size-6 place-items-center rounded-full border-2 border-orange bg-white"
-                  >
-                    <span className="size-2 rounded-full bg-orange" />
-                  </span>
+              {journeyItems.map((item, index) => {
+                const stepNumber = String(index + 1).padStart(2, '0')
+                const isLast = index === journeyItems.length - 1
 
-                  <Reveal
-                    delay={index * 0.06}
-                    direction={index % 2 === 0 ? 'left' : 'right'}
+                return (
+                  <li
+                    key={index}
+                    className="relative pl-14 sm:pl-20"
                   >
-                    <div className="rounded-2xl border border-beige/60 bg-cream/40 p-5 transition-all duration-300 hover:border-orange/30 hover:bg-white hover:shadow-sm">
-                      <div className="flex items-start gap-3">
-                        <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg bg-orange/10 text-orange">
-                          {index < journeyItems.length - 1 ? (
-                            <Compass
-                              aria-hidden="true"
-                              className="size-4"
-                            />
-                          ) : (
-                            <Rocket
-                              aria-hidden="true"
-                              className="size-4"
-                            />
-                          )}
-                        </span>
-                        <p className="text-sm leading-relaxed text-muted sm:text-base">
-                          {item}
-                        </p>
+                    {/* Large numbered indicator */}
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-0 top-4 grid size-12 place-items-center rounded-2xl border border-[#FAF6A5]/35 bg-[#1A1405] font-display text-sm font-black tabular-nums text-[#FAF6A5] shadow-[0_8px_24px_rgba(0,0,0,0.6)] sm:size-16 sm:text-lg"
+                    >
+                      {stepNumber}
+                    </span>
+
+                    <FadeIn delay={index * 0.06} y={24}>
+                      <div className="group rounded-[26px] border border-[#F4F0D8]/14 bg-gradient-to-r from-[#1B1405] to-[#140F03] p-5 transition-all duration-300 hover:border-[#FAF6A5]/45 sm:p-7">
+                        <div className="flex items-start gap-4">
+                          <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-xl border border-[#F4F0D8]/15 bg-[#120D02] text-[#FAF6A5] transition-transform duration-300 group-hover:scale-105">
+                            {isLast ? (
+                              <Rocket aria-hidden="true" className="size-4" />
+                            ) : (
+                              <Compass aria-hidden="true" className="size-4" />
+                            )}
+                          </span>
+                          <p className="text-sm leading-relaxed text-[#F4F0D8]/90 sm:text-base">
+                            {item}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                  </Reveal>
-                </li>
-              ))}
+                    </FadeIn>
+                  </li>
+                )
+              })}
             </ol>
           </div>
 
-          {/* Summary */}
-          <Reveal delay={0.3}>
-            <div className="mt-10 rounded-3xl bg-gradient-to-r from-orange/10 to-beige/30 p-6 text-center sm:p-8">
-              <Rocket
-                aria-hidden="true"
-                className="mx-auto size-8 text-orange"
-              />
-              <h3 className="mt-3 text-lg font-bold text-charcoal">
+          {/* Summary card */}
+          <FadeIn delay={0.2} y={24}>
+            <div className="mt-12 rounded-[32px] border border-[#FAF6A5]/25 bg-gradient-to-br from-[#241B07] via-[#191204] to-[#120D02] p-7 text-center shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:p-10">
+              <div className="echo-cta mx-auto grid size-13 place-items-center rounded-2xl text-[#120D02]">
+                <Rocket aria-hidden="true" className="size-6" />
+              </div>
+              <h3 className="mt-5 font-display text-xl font-extrabold uppercase tracking-wide text-[#FAF6A5]">
                 The Journey Continues
               </h3>
-              <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-muted">
+              <p className="mx-auto mt-2.5 max-w-lg text-sm leading-relaxed text-[#BDB698] sm:text-base">
                 I&apos;m actively learning and building every day, working
-                towards becoming a skilled Full Stack Developer. Every project is
-                a step forward.
+                towards becoming a skilled Full Stack Developer. Every project
+                is a step forward.
               </p>
             </div>
-          </Reveal>
+          </FadeIn>
         </div>
       </Container>
     </section>

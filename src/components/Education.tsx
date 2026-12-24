@@ -1,8 +1,8 @@
-import { GraduationCap, BadgeCheck, Calendar } from 'lucide-react'
+import { BadgeCheck, Calendar, GraduationCap, MapPin } from 'lucide-react'
 import { portfolio } from '../data/portfolio'
 import { Container } from './Container'
-import { Reveal } from './Reveal'
-import { SectionHeading } from './SectionHeading'
+import { FadeIn } from './FadeIn'
+import { TiltCard } from './TiltCard'
 
 export function Education() {
   const { education, certification } = portfolio
@@ -11,118 +11,118 @@ export function Education() {
     <section
       id="education"
       aria-labelledby="education-title"
-      className="relative bg-cream py-24 sm:py-32"
+      className="relative overflow-hidden border-t border-[#F4F0D8]/10 bg-[#120D02] py-24 sm:py-32"
     >
-      <Container>
-        <Reveal>
-          <SectionHeading
-            eyebrow="Education & Certification"
-            title={
-              <>
-                My Academic{' '}
-                <span className="text-orange">Background</span>
-              </>
-            }
-            description="The educational foundation and certifications behind my development journey."
-            titleId="education-title"
-            center
-          />
-        </Reveal>
+      <Container className="relative z-10">
+        <FadeIn className="mx-auto max-w-3xl text-center">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#A1996C]">
+            Education &amp; Certification
+          </p>
+          <h2
+            id="education-title"
+            className="echo-heading font-display font-black uppercase leading-[0.95] tracking-[-0.03em]"
+            style={{ fontSize: 'clamp(2.4rem, 7.5vw, 5.75rem)' }}
+          >
+            My Academic Background
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#BDB698] sm:text-base">
+            The educational foundation and certifications behind my development
+            journey.
+          </p>
+        </FadeIn>
 
-        <div className="mt-14 grid gap-8 lg:grid-cols-2">
-          {/* Education Timeline */}
-          <Reveal delay={0.05} direction="left">
-            <div className="rounded-3xl border border-beige/60 bg-white p-6 shadow-sm sm:p-8">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="grid size-10 place-items-center rounded-xl bg-orange/10 text-orange">
-                  <GraduationCap aria-hidden="true" className="size-5" />
+        <div className="mt-16 grid gap-8 lg:grid-cols-2">
+          {/* Education Card */}
+          <FadeIn delay={0.06} y={30}>
+            <TiltCard
+              maxTilt={6}
+              className="h-full rounded-[32px] border border-[#F4F0D8]/18 bg-gradient-to-b from-[#1D1606] to-[#140F03] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.5)] sm:p-8"
+            >
+              <div className="mb-7 flex items-center gap-3.5">
+                <div className="grid size-12 place-items-center rounded-2xl border border-[#FAF6A5]/30 bg-[#FAF6A5]/10 text-[#FAF6A5]">
+                  <GraduationCap aria-hidden="true" className="size-6" />
                 </div>
-                <h3 className="text-lg font-bold text-charcoal">Education</h3>
+                <div>
+                  <h3 className="font-display text-xl font-extrabold uppercase tracking-wide text-[#F4F0D8]">
+                    Education
+                  </h3>
+                  <p className="text-xs uppercase tracking-[0.18em] text-[#A1996C]">
+                    University Degree
+                  </p>
+                </div>
               </div>
 
-              <div className="relative">
-                <div data-scroll-line className="timeline-line" />
-
-                <ol className="space-y-6">
-                  {education.map((item, index) => (
-                    <li key={item.degree} className="relative pl-10">
-                      {/* Timeline dot */}
-                      <span
-                        aria-hidden="true"
-                        className="absolute left-0 top-1 grid size-6 place-items-center rounded-full border-2 border-orange bg-white"
-                      >
-                        <span className="size-2 rounded-full bg-orange" />
+              <ol className="space-y-5">
+                {education.map((item) => (
+                  <li
+                    key={item.degree}
+                    className="rounded-2xl border border-[#F4F0D8]/14 bg-[#120D02]/85 p-6 transition-colors duration-200 hover:border-[#FAF6A5]/40"
+                  >
+                    <h4 className="font-display text-lg font-bold text-[#F4F0D8] sm:text-xl">
+                      {item.degree}
+                    </h4>
+                    <p className="mt-2 text-sm font-medium text-[#BDB698] sm:text-base">
+                      {item.institution}
+                    </p>
+                    <div className="mt-5 flex flex-wrap items-center gap-3">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EDE951]/40 bg-[#EDE951]/10 px-3.5 py-1.5 text-xs font-semibold text-[#FAF6A5]">
+                        <Calendar aria-hidden="true" className="size-3.5" />
+                        {item.period}
                       </span>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#BDB698]">
+                        <MapPin aria-hidden="true" className="size-3.5 text-[#A1996C]" />
+                        {item.location}
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </TiltCard>
+          </FadeIn>
 
-                      <Reveal delay={index * 0.08} direction="left">
-                        <div className="rounded-2xl border border-beige/40 bg-cream/30 p-4 transition-all duration-300 hover:border-orange/30 hover:shadow-sm">
-                          <h4 className="text-base font-bold text-charcoal">
-                            {item.degree}
-                          </h4>
-                          <p className="mt-1 text-sm text-muted">
-                            {item.institution}
-                          </p>
-                          <div className="mt-3 flex flex-wrap items-center gap-3">
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-orange/10 px-3 py-1 text-xs font-semibold text-orange">
-                              <Calendar aria-hidden="true" className="size-3" />
-                              {item.period}
-                            </span>
-                            <span className="text-xs text-muted">
-                              {item.location}
-                            </span>
-                          </div>
-                        </div>
-                      </Reveal>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Certification */}
-          <Reveal delay={0.1} direction="right">
-            <div className="rounded-3xl border border-orange/20 bg-gradient-to-br from-orange/5 to-beige/20 p-6 shadow-sm sm:p-8">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="grid size-10 place-items-center rounded-xl bg-orange text-white">
-                  <BadgeCheck aria-hidden="true" className="size-5" />
+          {/* Certification Card */}
+          <FadeIn delay={0.14} y={30}>
+            <TiltCard
+              maxTilt={6}
+              className="h-full rounded-[32px] border border-[#FAF6A5]/25 bg-gradient-to-br from-[#231B07] via-[#181204] to-[#120D02] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.5)] sm:p-8"
+            >
+              <div className="mb-7 flex items-center gap-3.5">
+                <div className="echo-cta grid size-12 place-items-center rounded-2xl text-[#120D02]">
+                  <BadgeCheck aria-hidden="true" className="size-6" />
                 </div>
-                <h3 className="text-lg font-bold text-charcoal">Certification</h3>
+                <div>
+                  <h3 className="font-display text-xl font-extrabold uppercase tracking-wide text-[#F4F0D8]">
+                    Certification
+                  </h3>
+                  <p className="text-xs uppercase tracking-[0.18em] text-[#A1996C]">
+                    Verified Milestone
+                  </p>
+                </div>
               </div>
 
-              <div className="rounded-2xl border border-orange/15 bg-white p-6 shadow-sm">
-                {/* Certificate icon */}
-                <div className="mx-auto grid size-16 place-items-center rounded-2xl bg-orange/10">
-                  <BadgeCheck
-                    aria-hidden="true"
-                    className="size-8 text-orange"
-                  />
-                </div>
-
-                <h4 className="mt-5 text-center text-xl font-bold text-charcoal">
+              <div className="rounded-2xl border border-[#F4F0D8]/14 bg-[#120D02]/85 p-6">
+                <h4 className="font-display text-xl font-bold text-[#FAF6A5]">
                   {certification.title}
                 </h4>
-                <p className="mt-2 text-center text-sm text-muted">
+                <p className="mt-1.5 text-sm font-medium text-[#BDB698]">
                   Issued by {certification.issuer}
                 </p>
 
-                <div className="mt-6 rounded-xl bg-cream/70 p-4">
-                  <p className="text-center text-sm leading-relaxed text-muted">
-                    A comprehensive certification focused on MongoDB, Express.js,
-                    React.js and Node.js — building full-stack development skills
-                    through hands-on practice.
-                  </p>
-                </div>
+                <p className="mt-5 rounded-xl border border-[#F4F0D8]/10 bg-[#1A1405]/70 p-4 text-sm leading-relaxed text-[#BDB698]">
+                  A comprehensive certification focused on MongoDB, Express.js,
+                  React.js and Node.js — building full-stack development skills
+                  through hands-on practice.
+                </p>
 
-                <div className="mt-5 flex justify-center">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-orange/10 px-4 py-2 text-sm font-semibold text-orange">
-                    <span className="size-2 rounded-full bg-orange" />
+                <div className="mt-5">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[#EDE951]/40 bg-[#EDE951]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF6A5]">
+                    <span className="size-1.5 rounded-full bg-[#EDE951]" />
                     Learning Milestone
                   </span>
                 </div>
               </div>
-            </div>
-          </Reveal>
+            </TiltCard>
+          </FadeIn>
         </div>
       </Container>
     </section>

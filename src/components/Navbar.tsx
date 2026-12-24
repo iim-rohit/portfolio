@@ -16,14 +16,14 @@ function Brand() {
       aria-label="Rohit Kumar — back to top"
       className="group inline-flex items-center gap-3"
     >
-      <span className="relative grid size-10 place-items-center rounded-full bg-orange font-serif text-sm font-bold text-white transition-transform duration-300 group-hover:scale-105 group-hover:rotate-6">
+      <span className="echo-cta relative grid size-10 place-items-center rounded-full font-display text-xs font-black tracking-tight text-[#120D02] transition-transform duration-300 group-hover:scale-105">
         RK
       </span>
       <span className="hidden flex-col leading-none sm:flex">
-        <span className="text-sm font-bold tracking-tight text-charcoal">
+        <span className="font-display text-sm font-bold uppercase tracking-[0.14em] text-[#F4F0D8]">
           Rohit Kumar
         </span>
-        <span className="mt-0.5 text-[11px] font-medium text-muted">
+        <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#BDB698]">
           Full Stack Developer
         </span>
       </span>
@@ -41,7 +41,7 @@ export function Navbar() {
   const reduceMotion = useReducedMotion()
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
+    const onScroll = () => setScrolled(window.scrollY > 20)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -96,105 +96,78 @@ export function Navbar() {
 
   const closeMenu = () => setMenuOpen(false)
 
-  const pressable = reduceMotion
-    ? {}
-    : {
-        whileHover: { y: -2, scale: 1.03 },
-        whileTap: { scale: 0.97 },
-        transition: { duration: 0.2, ease: EASE },
-      }
-
   return (
     <>
       <header
         className={cn(
-          'fixed inset-x-0 top-0 z-50 transition-all duration-500',
+          'fixed inset-x-0 top-0 z-50 transition-all duration-300',
           scrolled
-            ? 'border-b border-beige/60 bg-cream/90 shadow-sm backdrop-blur-xl'
-            : 'border-b border-transparent bg-transparent',
+            ? 'border-b border-[#F4F0D8]/12 bg-[#120D02]/90 shadow-[0_10px_40px_rgba(0,0,0,0.55)] backdrop-blur-xl'
+            : 'border-b border-transparent bg-[#120D02]/45 backdrop-blur-md',
         )}
       >
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: -16 }}
+          initial={reduceMotion ? false : { opacity: 0, y: -14 }}
           animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15, ease: EASE }}
+          transition={{ duration: 0.55, delay: 0.08, ease: EASE }}
         >
           <Container>
-            <div className="flex h-[72px] items-center justify-between gap-4">
+            <div className="flex h-[78px] items-center justify-between gap-4">
               <Brand />
 
               <nav
                 aria-label="Primary navigation"
-                className="hidden items-center gap-1 lg:flex"
+                className="hidden items-center gap-6 lg:flex xl:gap-8"
               >
-                {nav.map((item, index) => {
+                {nav.map((item) => {
                   const isActive = activeId === item.href.slice(1)
                   return (
-                    <motion.a
+                    <a
                       key={item.href}
                       href={item.href}
                       aria-current={isActive ? 'location' : undefined}
-                      initial={reduceMotion ? false : { opacity: 0, y: -12 }}
-                      animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-                      transition={{
-                        duration: 0.5,
-                        delay: 0.22 + index * 0.06,
-                        ease: EASE,
-                      }}
                       className={cn(
-                        'group relative rounded-full px-4 py-2 text-sm font-medium transition-all duration-300',
-                        isActive
-                          ? 'text-orange'
-                          : 'text-charcoal/70 hover:text-orange',
+                        'relative py-2 text-xs font-medium uppercase tracking-[0.2em] transition-opacity duration-200 hover:opacity-70',
+                        isActive ? 'text-[#FAF6A5]' : 'text-[#F4F0D8]/85',
                       )}
                     >
                       {item.label}
-                      {!isActive && (
-                        <span
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-x-4 bottom-0 h-px origin-center scale-x-0 bg-orange/50 transition-transform duration-300 group-hover:scale-x-100"
-                        />
-                      )}
                       {isActive && (
                         <motion.span
-                          layoutId="nav-indicator"
+                          layoutId="echo-nav-indicator"
                           aria-hidden="true"
-                          className="absolute -bottom-0.5 left-1/2 h-0.5 w-5 -translate-x-1/2 rounded-full bg-orange"
-                          transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                          className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#A1996C] via-[#EDE951] to-[#FC7A16]"
+                          transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                         />
                       )}
-                    </motion.a>
+                    </a>
                   )
                 })}
               </nav>
 
               <div className="flex items-center gap-3">
-                <motion.a
+                <a
                   href="#contact"
-                  {...pressable}
-                  className="group hidden items-center gap-2 rounded-full bg-orange px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-charcoal hover:shadow-lg sm:inline-flex"
+                  className="echo-cta group hidden items-center gap-1.5 rounded-full px-5 py-2.5 font-display text-xs font-bold uppercase tracking-[0.14em] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97] sm:inline-flex"
                 >
-                  Let&apos;s Talk
+                  Contact Me
                   <ArrowUpRight
                     aria-hidden="true"
-                    className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   />
-                </motion.a>
+                </a>
 
-                <motion.button
+                <button
                   ref={menuButtonRef}
                   type="button"
                   onClick={() => setMenuOpen(true)}
                   aria-expanded={menuOpen}
                   aria-controls="mobile-menu"
                   aria-label="Open navigation menu"
-                  {...(reduceMotion
-                    ? {}
-                    : { whileTap: { scale: 0.94 }, transition: { duration: 0.18 } })}
-                  className="grid size-11 place-items-center rounded-full border border-beige bg-white text-charcoal transition-colors hover:border-orange hover:text-orange lg:hidden"
+                  className="grid size-11 place-items-center rounded-full border border-[#F4F0D8]/20 bg-[#1A1405] text-[#F4F0D8] transition-colors hover:border-[#FAF6A5]/60 hover:text-[#FAF6A5] lg:hidden"
                 >
                   <Menu aria-hidden="true" className="size-5" />
-                </motion.button>
+                </button>
               </div>
             </div>
           </Container>
@@ -209,29 +182,26 @@ export function Navbar() {
             role="dialog"
             aria-modal="true"
             aria-label="Site navigation"
-            className="fixed inset-0 z-[80] flex flex-col overflow-hidden bg-cream lg:hidden"
+            className="fixed inset-0 z-[80] flex flex-col overflow-hidden bg-[#120D02] lg:hidden"
             initial={reduceMotion ? false : { opacity: 0, x: '100%' }}
             animate={{ opacity: 1, x: 0 }}
             exit={reduceMotion ? { opacity: 1 } : { opacity: 0, x: '100%' }}
-            transition={{ duration: 0.35, ease: EASE }}
+            transition={{ duration: 0.32, ease: EASE }}
           >
-            <Container className="flex h-[72px] shrink-0 items-center justify-between border-b border-beige">
+            <Container className="flex h-[78px] shrink-0 items-center justify-between border-b border-[#F4F0D8]/12">
               <Brand />
-              <motion.button
+              <button
                 type="button"
                 onClick={closeMenu}
                 aria-label="Close navigation menu"
-                {...(reduceMotion
-                  ? {}
-                  : { whileTap: { scale: 0.94 }, transition: { duration: 0.18 } })}
-                className="grid size-11 place-items-center rounded-full border border-beige bg-white text-charcoal transition-colors hover:border-orange hover:text-orange"
+                className="grid size-11 place-items-center rounded-full border border-[#F4F0D8]/20 bg-[#1A1405] text-[#F4F0D8] transition-colors hover:border-[#FAF6A5]/60 hover:text-[#FAF6A5]"
               >
                 <X aria-hidden="true" className="size-5" />
-              </motion.button>
+              </button>
             </Container>
 
             <Container className="flex flex-1 flex-col justify-between overflow-y-auto py-8">
-              <nav aria-label="Mobile navigation" className="mt-4">
+              <nav aria-label="Mobile navigation" className="mt-2">
                 <ul className="space-y-2">
                   {nav.map((item, index) => (
                     <motion.li
@@ -239,22 +209,22 @@ export function Navbar() {
                       initial={reduceMotion ? false : { opacity: 0, x: 20 }}
                       animate={reduceMotion ? undefined : { opacity: 1, x: 0 }}
                       transition={{
-                        duration: 0.4,
-                        delay: 0.08 + index * 0.06,
+                        duration: 0.35,
+                        delay: 0.05 + index * 0.04,
                         ease: EASE,
                       }}
                     >
                       <a
                         href={item.href}
                         onClick={closeMenu}
-                        className="group flex items-center justify-between rounded-2xl px-4 py-4 transition-colors hover:bg-beige/50"
+                        className="group flex items-center justify-between rounded-2xl border border-transparent px-4 py-4 transition-colors hover:border-[#F4F0D8]/15 hover:bg-[#1A1405]"
                       >
-                        <span className="font-serif text-2xl font-semibold text-charcoal transition-colors group-hover:text-orange">
+                        <span className="echo-heading font-display text-2xl font-black uppercase tracking-tight">
                           {item.label}
                         </span>
                         <ArrowUpRight
                           aria-hidden="true"
-                          className="size-5 text-muted transition-all duration-300 group-hover:text-orange group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                          className="size-5 text-[#BDB698] transition-all duration-200 group-hover:text-[#FAF6A5] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                         />
                       </a>
                     </motion.li>
@@ -262,20 +232,20 @@ export function Navbar() {
                 </ul>
               </nav>
 
-              <div className="mt-8 space-y-3 border-t border-beige pt-6">
-                <p className="flex items-center gap-2 text-sm font-medium text-orange">
-                  <span className="size-2 rounded-full bg-orange animate-pulse" />
+              <div className="mt-8 space-y-3 border-t border-[#F4F0D8]/12 pt-6">
+                <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#FAF6A5]">
+                  <span className="size-2 rounded-full bg-[#EDE951] pulse-soft" />
                   {person.status}
                 </p>
                 <a
                   href={`mailto:${person.email}`}
-                  className="block text-sm text-muted transition-colors hover:text-orange"
+                  className="block text-sm text-[#BDB698] transition-colors hover:text-[#F4F0D8]"
                 >
                   {person.email}
                 </a>
                 <a
                   href={`tel:${person.phoneHref}`}
-                  className="block text-sm text-muted transition-colors hover:text-orange"
+                  className="block text-sm text-[#BDB698] transition-colors hover:text-[#F4F0D8]"
                 >
                   {person.phone}
                 </a>

@@ -1,9 +1,8 @@
-import { motion, useReducedMotion } from 'framer-motion'
 import { portfolio } from '../data/portfolio'
-import { EASE } from '../lib/motion'
+import { AnimatedText } from './AnimatedText'
+import { ContactButton } from './ContactButton'
 import { Container } from './Container'
-import { Reveal } from './Reveal'
-import { SectionHeading } from './SectionHeading'
+import { FadeIn } from './FadeIn'
 
 const INFO = [
   { label: 'Name', value: 'Rohit Kumar' },
@@ -12,99 +11,135 @@ const INFO = [
   { label: 'Focus', value: 'Full Stack Dev' },
 ]
 
+const CORNER_MASK = {
+  maskImage: 'radial-gradient(circle at center, #000 54%, transparent 92%)',
+  WebkitMaskImage: 'radial-gradient(circle at center, #000 54%, transparent 92%)',
+}
+
 export function About() {
   const { person } = portfolio
-  const reduceMotion = useReducedMotion()
 
   return (
     <section
       id="about"
       aria-labelledby="about-title"
-      className="relative bg-white py-24 sm:py-32"
+      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#120D02] py-28 sm:py-36"
     >
-      {/* Decorative top wave */}
+      {/* Subtle central ambient glow */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 -top-px h-20 bg-gradient-to-b from-cream to-transparent"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-0 h-[420px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(201,184,0,0.11)_0%,transparent_70%)] blur-3xl"
       />
 
-      <Container>
-        <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          {/* Left — Image */}
-          <Reveal direction="left">
-            <div className="relative mx-auto max-w-md lg:mx-0">
-              {/* Decorative frame */}
-              <div
-                aria-hidden="true"
-                className="absolute -inset-4 rounded-3xl border-2 border-dashed border-beige/60"
-              />
-              <div className="relative overflow-hidden rounded-3xl bg-beige shadow-xl">
-                <div className="profile-gradient aspect-[4/5] flex items-center justify-center">
-                  <div className="text-center">
-                    <span className="font-serif text-7xl font-bold text-white/70 sm:text-8xl">
-                      RK
-                    </span>
-                    <p className="mt-2 text-sm font-medium text-white/60">
-                      Rohit Kumar
-                    </p>
-                  </div>
-                </div>
-              </div>
+      {/* Corner 1: Top-Left 3D Laptop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute left-[-2%] top-[4%] w-[130px] opacity-85 sm:left-[2%] sm:w-[175px] md:left-[4%] md:w-[220px] lg:w-[250px]"
+      >
+        <FadeIn delay={0.1} x={-60} y={0} duration={0.9}>
+          <img
+            src="/assets/3d/about-laptop.jpg"
+            alt=""
+            loading="lazy"
+            className="studio-render float-slow h-auto w-full object-contain"
+            style={CORNER_MASK}
+          />
+        </FadeIn>
+      </div>
 
-              {/* Floating accent */}
-              <div
-                aria-hidden="true"
-                className="float-slow absolute -right-6 -top-6 size-14 rounded-full bg-orange/20"
-              />
-              <div
-                aria-hidden="true"
-                className="float-slower absolute -bottom-4 -left-4 size-10 rounded-full bg-beige"
-              />
-            </div>
-          </Reveal>
+      {/* Corner 2: Top-Right 3D Code Brackets */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute right-[-2%] top-[4%] w-[130px] opacity-85 sm:right-[2%] sm:w-[175px] md:right-[4%] md:w-[220px] lg:w-[250px]"
+      >
+        <FadeIn delay={0.18} x={60} y={0} duration={0.9}>
+          <img
+            src="/assets/3d/about-brackets.jpg"
+            alt=""
+            loading="lazy"
+            className="studio-render float-slow-reverse h-auto w-full object-contain"
+            style={CORNER_MASK}
+          />
+        </FadeIn>
+      </div>
 
-          {/* Right — Content */}
-          <Reveal delay={0.1} direction="right">
-            <SectionHeading
-              eyebrow="About Me"
-              title={person.aboutHeading}
-              titleId="about-title"
-            />
+      {/* Corner 3: Bottom-Left 3D Database / Server */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute bottom-[5%] left-[-2%] w-[125px] opacity-85 sm:left-[3%] sm:w-[170px] md:left-[5%] md:w-[210px] lg:w-[240px]"
+      >
+        <FadeIn delay={0.24} x={-60} y={0} duration={0.9}>
+          <img
+            src="/assets/3d/about-database.jpg"
+            alt=""
+            loading="lazy"
+            className="studio-render float-slow-reverse h-auto w-full object-contain"
+            style={CORNER_MASK}
+          />
+        </FadeIn>
+      </div>
 
-            <p className="mt-7 text-pretty text-base leading-[1.8] text-muted sm:text-lg">
-              {person.aboutDescription}
+      {/* Corner 4: Bottom-Right 3D Software Dev Object */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute bottom-[5%] right-[-2%] w-[130px] opacity-85 sm:right-[3%] sm:w-[175px] md:right-[5%] md:w-[215px] lg:w-[245px]"
+      >
+        <FadeIn delay={0.3} x={60} y={0} duration={0.9}>
+          <img
+            src="/assets/3d/about-cube.jpg"
+            alt=""
+            loading="lazy"
+            className="studio-render float-slow h-auto w-full object-contain"
+            style={CORNER_MASK}
+          />
+        </FadeIn>
+      </div>
+
+      <Container className="relative z-10">
+        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+          <FadeIn delay={0} y={24}>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#A1996C]">
+              About Me
             </p>
+            <h2
+              id="about-title"
+              className="echo-heading font-display font-black uppercase leading-[0.95] tracking-[-0.03em]"
+              style={{ fontSize: 'clamp(2.5rem, 8.5vw, 6.75rem)' }}
+            >
+              {person.aboutHeading}
+            </h2>
+          </FadeIn>
 
-            {/* Info cards */}
-            <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
-              {INFO.map((info, index) => (
-                <motion.div
+          <div className="mt-10 sm:mt-14">
+            <AnimatedText
+              text={person.aboutDescription}
+              className="mx-auto max-w-[640px] text-center font-medium leading-[1.7] text-[#F4F0D8]"
+              style={{ fontSize: 'clamp(1.05rem, 2vw, 1.45rem)' }}
+            />
+          </div>
+
+          {/* Original personal info summary */}
+          <FadeIn delay={0.15} y={24} className="mt-10 w-full max-w-2xl sm:mt-12">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+              {INFO.map((info) => (
+                <div
                   key={info.label}
-                  initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-                  whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-60px' }}
-                  transition={{
-                    duration: 0.5,
-                    delay: 0.16 + index * 0.07,
-                    ease: EASE,
-                  }}
-                  whileHover={
-                    reduceMotion
-                      ? undefined
-                      : { y: -3, transition: { duration: 0.2, ease: EASE } }
-                  }
-                  className="rounded-2xl border border-beige/60 bg-cream/50 px-4 py-3 transition-all duration-300 hover:border-orange/30 hover:shadow-sm"
+                  className="rounded-2xl border border-[#F4F0D8]/14 bg-[#1A1405]/85 px-4 py-3.5 backdrop-blur-sm transition-colors duration-200 hover:border-[#FAF6A5]/40"
                 >
-                  <p className="text-xs font-semibold uppercase tracking-wider text-orange">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A1996C]">
                     {info.label}
                   </p>
-                  <p className="mt-1 text-sm font-semibold text-charcoal">
+                  <p className="mt-1 font-display text-sm font-bold text-[#F4F0D8]">
                     {info.value}
                   </p>
-                </motion.div>
+                </div>
               ))}
             </div>
-          </Reveal>
+          </FadeIn>
+
+          <FadeIn delay={0.22} y={24} className="mt-12 sm:mt-14">
+            <ContactButton href="#contact" label="Contact Me" />
+          </FadeIn>
         </div>
       </Container>
     </section>

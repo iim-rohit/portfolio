@@ -1,10 +1,8 @@
-import { motion, useReducedMotion } from 'framer-motion'
 import { portfolio } from '../data/portfolio'
-import { EASE } from '../lib/motion'
 import { Container } from './Container'
+import { FadeIn } from './FadeIn'
 import { Icon } from './Icon'
-import { Reveal } from './Reveal'
-import { SectionHeading } from './SectionHeading'
+import { TiltCard } from './TiltCard'
 
 const categories = ['Frontend', 'Programming', 'Tools', 'Learning'] as const
 
@@ -17,102 +15,95 @@ const categoryDescriptions: Record<(typeof categories)[number], string> = {
 
 export function Skills() {
   const { skills } = portfolio
-  const reduceMotion = useReducedMotion()
 
   return (
     <section
       id="skills"
       aria-labelledby="skills-title"
-      className="relative bg-cream py-24 sm:py-32"
+      className="relative overflow-hidden border-t border-[#F4F0D8]/10 bg-[#120D02] py-24 sm:py-32"
     >
-      <Container>
-        <Reveal>
-          <SectionHeading
-            eyebrow="Skills & Technologies"
-            title={
-              <>
-                Technologies I{' '}
-                <span className="text-orange">Work With</span>
-              </>
-            }
-            description="A showcase of my current toolkit — from web fundamentals to backend technologies I'm actively learning."
-            titleId="skills-title"
-            center
-          />
-        </Reveal>
+      {/* Subtle warm ambient glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 top-24 size-72 rounded-full bg-[#C9B800]/10 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 bottom-24 size-80 rounded-full bg-[#FC7A16]/10 blur-3xl"
+      />
 
-        <div className="mt-14 grid gap-8 sm:grid-cols-2">
+      <Container className="relative z-10">
+        <FadeIn className="mx-auto max-w-3xl text-center">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#A1996C]">
+            Skills &amp; Technologies
+          </p>
+          <h2
+            id="skills-title"
+            className="echo-heading font-display font-black uppercase leading-[0.95] tracking-[-0.03em]"
+            style={{ fontSize: 'clamp(2.4rem, 7.5vw, 5.75rem)' }}
+          >
+            Technologies I Work With
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#BDB698] sm:text-base">
+            A showcase of my current toolkit — from web fundamentals to backend
+            technologies I&apos;m actively learning.
+          </p>
+        </FadeIn>
+
+        <div className="mt-16 grid gap-8 lg:grid-cols-2">
           {categories.map((category, catIndex) => (
-            <Reveal
-              key={category}
-              delay={catIndex * 0.08}
-              direction={catIndex % 2 === 0 ? 'left' : 'right'}
-            >
-              <div className="rounded-3xl border border-beige/60 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-md sm:p-8">
+            <FadeIn key={category} delay={catIndex * 0.08} y={30}>
+              <div className="h-full rounded-[32px] border border-[#F4F0D8]/16 bg-gradient-to-b from-[#1C1505] to-[#140F03] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.5)] sm:p-8">
                 {/* Category header */}
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3 border-b border-[#F4F0D8]/10 pb-5">
                   <div>
-                    <h3 className="text-lg font-bold text-charcoal">
+                    <h3 className="font-display text-xl font-extrabold uppercase tracking-wide text-[#F4F0D8]">
                       {category}
                     </h3>
-                    <p className="mt-0.5 text-sm text-muted">
+                    <p className="mt-1 text-xs font-medium tracking-wide text-[#BDB698] sm:text-sm">
                       {categoryDescriptions[category]}
                     </p>
                   </div>
                   {category === 'Learning' && (
-                    <span className="rounded-full bg-orange/10 px-3 py-1 text-xs font-semibold text-orange">
+                    <span className="rounded-full border border-[#EDE951]/45 bg-[#EDE951]/12 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FAF6A5]">
                       In Progress
                     </span>
                   )}
                 </div>
 
-                {/* Skills grid */}
-                <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
+                {/* 3D Interactive Technology Cards */}
+                <div className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
                   {skills[category].map((skill, index) => (
-                    <motion.div
+                    <FadeIn
                       key={skill.name}
-                      initial={
-                        reduceMotion
-                          ? false
-                          : { opacity: 0, y: 16, scale: 0.96 }
-                      }
-                      whileInView={
-                        reduceMotion
-                          ? undefined
-                          : { opacity: 1, y: 0, scale: 1 }
-                      }
-                      viewport={{ once: true, margin: '-60px' }}
-                      transition={{
-                        duration: 0.45,
-                        delay: 0.12 + catIndex * 0.08 + index * 0.05,
-                        ease: EASE,
-                      }}
-                      whileHover={
-                        reduceMotion
-                          ? undefined
-                          : {
-                              y: -4,
-                              scale: 1.02,
-                              transition: { duration: 0.2, ease: EASE },
-                            }
-                      }
-                      className="group flex flex-col items-center gap-3 rounded-2xl border border-beige/40 bg-cream/50 px-3 py-5 text-center transition-all duration-300 hover:border-orange/30 hover:bg-orange/5 hover:shadow-sm"
+                      delay={0.08 + catIndex * 0.05 + index * 0.05}
+                      y={20}
                     >
-                      <div className="grid size-11 place-items-center rounded-xl bg-white text-orange shadow-sm transition-all duration-300 group-hover:bg-orange group-hover:text-white group-hover:shadow-md">
-                        <Icon
-                          name={skill.icon}
-                          className="size-5 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110"
-                          strokeWidth={1.5}
-                        />
-                      </div>
-                      <span className="text-sm font-semibold text-charcoal">
-                        {skill.name}
-                      </span>
-                    </motion.div>
+                      <TiltCard
+                        maxTilt={12}
+                        className="group h-full rounded-2xl border border-[#F4F0D8]/14 bg-[#120D02]/90 p-5 text-center shadow-[0_12px_28px_rgba(0,0,0,0.4)] hover:border-[#FAF6A5]/50 hover:shadow-[0_18px_38px_rgba(237,233,81,0.12)]"
+                      >
+                        <div
+                          className="flex flex-col items-center gap-3.5"
+                          style={{ transform: 'translateZ(20px)' }}
+                        >
+                          <div className="grid size-13 place-items-center rounded-2xl border border-[#F4F0D8]/16 bg-gradient-to-br from-[#261D08] to-[#140F03] text-[#FAF6A5] shadow-[inset_0_1px_0_rgba(250,246,165,0.25)] transition-all duration-300 group-hover:scale-110 group-hover:rotate-12 group-hover:border-[#EDE951]/60">
+                            <Icon
+                              name={skill.icon}
+                              className="size-6"
+                              strokeWidth={1.6}
+                            />
+                          </div>
+                          <span className="font-display text-sm font-bold tracking-wide text-[#F4F0D8] transition-colors group-hover:text-[#FAF6A5]">
+                            {skill.name}
+                          </span>
+                        </div>
+                      </TiltCard>
+                    </FadeIn>
                   ))}
                 </div>
               </div>
-            </Reveal>
+            </FadeIn>
           ))}
         </div>
       </Container>

@@ -3,8 +3,8 @@ import { useEffect } from 'react'
 import { gsap } from '../lib/gsap'
 
 /**
- * Scroll-linked details that are purely transform-based, so they never
- * trigger layout shifts. Skipped entirely for reduced-motion users.
+ * Subtle, transform-only scroll enhancements.
+ * Skipped entirely for reduced-motion users.
  */
 export function useScrollEnhancements() {
   const reduceMotion = useReducedMotion()
@@ -13,13 +13,14 @@ export function useScrollEnhancements() {
     if (reduceMotion) return undefined
 
     const context = gsap.context(() => {
+      // Timeline lines grow in smoothly when revealed
       gsap.utils.toArray<HTMLElement>('[data-scroll-line]').forEach((line) => {
         gsap.fromTo(
           line,
           { scaleY: 0 },
           {
             scaleY: 1,
-            duration: 0.9,
+            duration: 0.85,
             ease: 'power2.out',
             transformOrigin: 'top center',
             scrollTrigger: {
@@ -31,9 +32,9 @@ export function useScrollEnhancements() {
         )
       })
 
+      // Lightweight ambient parallax for soft background accents
       gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((element) => {
-        const distance = Number(element.dataset.parallax) || 30
-
+        const distance = Number(element.dataset.parallax) || 18
         gsap.to(element, {
           y: distance,
           ease: 'none',
